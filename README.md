@@ -83,3 +83,7 @@ CPU load on the 32-bit MPC models (16 voices with wave tables and filters), the 
 - `src/`, `plugin.json`, `ui.json`, `assets/`, `skins/`: the plugin project (build with the MPC Plugin SDK `tools/build.py`).
 - `presets/presets_micro/`: preset spec and generator (`python3 gen_presets.py spec` writes `src/presets.inc`); `presets/tests/`: loudness and sweep tests.
 - `tools/`: skin generators and fonts. `releases/`: packaged zip.
+
+## 1.3.0 - new front panel
+
+Redesigned screens: charcoal panel with orange section bars, LED-ring knobs, backlit pads and LCD value windows. Same sound and parameters as the previous version.

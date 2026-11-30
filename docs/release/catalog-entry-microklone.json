@@ -13,6 +13,6 @@
  ],
  "license": "MIT",
  "summary": "MicroKorg-style 16-voice synth: digital waves, ring/sync, 4-way virtual patch, arpeggiator with Latch, EQ, one-at-a-time Mod FX (Chorus/Phaser/Flanger), Delay and Reverb with Shimmer. 128 original patches. Tested offline only (SDK host simulator); not yet run on a device. Needs MPC OS 3.10.1 or later.",
- "screenshot": "https://raw.githubusercontent.com/chighja/microklone-mpc/v1.2.0/docs/previews/microklone-arp-lfo.jpg",
+ "screenshot": "https://raw.githubusercontent.com/chighja/microklone-mpc/v1.3.0/docs/previews/microklone-arp-lfo.jpg",
  "asset_pattern": "*-mpc-armv7.zip"
 }
