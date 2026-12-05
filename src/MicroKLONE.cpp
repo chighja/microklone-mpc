@@ -8,7 +8,7 @@
 //             EG1 = filter, EG2 = amp, two LFOs, four virtual patches (source -> destination).
 // Voice modes: Poly (16), Mono (1, last-note priority) and Unison (4 stacked). Arpeggiator with latch.
 // Master: Volume -> soft clip -> EQ -> Phaser -> Chorus -> Delay (fx_chain.h).
-// Programs: factory programs selectable by Program Change or CC 3.
+// Programs: six banks of programs; CC0 selects the bank, then Program Change or CC 3 selects the program in it.
 //
 // Everything on the audio thread is allocation free.
 
@@ -28,6 +28,7 @@ using namespace mpc::dsp;
 namespace {
 
 constexpr int kPresetCC = 3;
+#include "banks.inc"
 
 // ---- band-limited digital wave tables (5 families x 4 shapes x 4 mip levels) -----------------------------
 constexpr int kTabN = 1024;
@@ -558,9 +559,10 @@ private:
     {
         if (ev.isNoteOn()) { if (s_.arpOn) arpNoteOn(ev.note(), ev.velocity()); else synthOn(ev.note(), ev.velocity()); }
         else if (ev.isNoteOff()) { if (s_.arpOn) arpNoteOff(ev.note()); else synthOff(ev.note()); }
-        else if (ev.isProgramChange()) selectProgram(ev.data[1]);
+        else if (ev.isProgramChange()) selectBankProgram(ev.data[1]);
         else if (ev.isAllNotesOff()) { panic(); physN_ = 0; arpN_ = 0; stopArp(); }
-        else if (ev.isController() && ev.controller() == kPresetCC) selectProgram(ev.controllerValue());
+        else if (ev.isController() && ev.controller() == 0) bankSel_ = ev.controllerValue();   // bank select MSB: 0..kNumBanks-1
+        else if (ev.isController() && ev.controller() == kPresetCC) selectBankProgram(ev.controllerValue());
         else if (ev.isController() && ev.controller() == cc::Sustain)
         {
             controllers_.handle(ev);
@@ -570,6 +572,13 @@ private:
         }
         else if (ev.isPitchBend()) { bendNorm_ = (float)ev.pitchBend() / 8192.0f; bendSemis_ = bendNorm_ * s_.bendRange; }
         else controllers_.handle(ev);
+    }
+
+    // Program Change / CC3 pick a program inside the bank chosen with CC0 (bank 0 = the first bank).
+    void selectBankProgram(int p)
+    {
+        const int b = bankSel_ < kNumBanks ? bankSel_ : 0;
+        if (p >= 0 && p < kBankSize[b]) selectProgram(kBankStart[b] + p);
     }
 
     void selectProgram(int index)
@@ -935,6 +944,7 @@ private:
     Group groups_[kNumVoices];
     Held stack_[kMaxHeld];
     int stackN_ = 0;
+    int bankSel_ = 0;
     bool sustainDown_ = false;
     int lastMode_ = -1; bool lastArp_ = false;
     uint32_t counter_ = 0;

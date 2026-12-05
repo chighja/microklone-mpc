@@ -1,6 +1,6 @@
 import json,subprocess,sys,re,ast
 sys.path.insert(0,"presets_micro")
-from spec import BANKS
+import os; BANKS=__import__(os.environ.get("SPEC","spec")).BANKS
 names=[f"{b} {n}" for b,items in BANKS for n,_ in items]
 out=subprocess.run(["python3","sweep_micro.py"],capture_output=True,text=True).stdout
 m=re.search(r"issues (\[.*\])",out)

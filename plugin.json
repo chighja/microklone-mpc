@@ -1,7 +1,7 @@
 {
   "name": "MicroKLONE",
   "manufacturer": "BIG1990",
-  "version": "1.3.0",
+  "version": "1.5.0",
   "format": "vst2",
   "kind": "instrument",
   "uid": "BmKL",
@@ -10,7 +10,7 @@
   "category": "Synth",
   "file32": "VST/microklone-arm32.so",
   "file64": "VST/microklone-arm64.so",
-  "description": "MicroKLONE: a 16-voice synth with digital waves, ring/sync, 4-way virtual patch, arpeggiator, effects and 128 presets in 8 banks.",
+  "description": "MicroKLONE: a 16-voice synth with digital waves, ring/sync, 4-way virtual patch, arpeggiator, effects and 475 presets in 6 banks.",
   "author": "BIG1990",
   "url": "",
   "license": "MIT"
